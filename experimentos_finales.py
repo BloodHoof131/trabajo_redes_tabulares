@@ -4,6 +4,7 @@ from time import perf_counter
 
 import argparse
 import json
+from configuracion import cargar_configuracion, validar_red, validar_semillas
 import shutil
 
 import numpy as np
@@ -36,7 +37,8 @@ RESULTADOS.mkdir(
     exist_ok=True
 )
 
-SEMILLAS = list(range(30))
+AJUSTES = cargar_configuracion()["experimentos"]
+SEMILLAS = AJUSTES["semillas"]
 
 METRICAS_PD = [
     "AUC",
@@ -266,7 +268,7 @@ def generar_graficas(tarea, tabla):
 
         plt.title(
             f"Distribucion de {metrica} "
-            "en 30 experimentos"
+            f"en {len(SEMILLAS)} experimentos"
         )
 
         guardar_figura(
@@ -377,9 +379,7 @@ def seleccionar_modelo(
             mejor["mejor_epoca"]
         ),
         "configuracion": seleccion["configuracion"],
-        "modelo": str(
-            destino.relative_to(BASE)
-        )
+        "modelo": str(destino.relative_to(BASE) if destino.is_relative_to(BASE) else destino)
     }
 
     guardar_json(
@@ -426,8 +426,12 @@ def ejecutar_experimentos(tarea):
         "configuracion"
     ]
 
-    max_epocas = seleccion["max_epocas"]
-    paciencia = seleccion["paciencia"]
+    configuracion = validar_red({**configuracion, **AJUSTES[tarea]})
+    seleccion["configuracion"] = configuracion
+    max_epocas = AJUSTES["epocas"] if AJUSTES["epocas"] is not None else seleccion["max_epocas"]
+    paciencia = AJUSTES["paciencia"] if AJUSTES["paciencia"] is not None else seleccion["paciencia"]
+    if max_epocas < 1 or paciencia < 1:
+        raise ValueError("Epocas y paciencia deben ser positivas")
 
     carpeta_modelos = (
         MODELOS / "finales" / tarea
@@ -681,9 +685,9 @@ def ejecutar_experimentos(tarea):
         ["semilla", "particion"]
     ).reset_index(drop=True)
 
-    assert len(tabla) == 90
+    assert len(tabla) == 3 * len(SEMILLAS)
 
-    assert tabla["semilla"].nunique() == 30
+    assert tabla["semilla"].nunique() == len(SEMILLAS)
 
     assert not tabla.duplicated(
         subset=["semilla", "particion"]
@@ -769,12 +773,13 @@ def ejecutar_experimentos(tarea):
     )
 
     print(
-        "\n30 EXPERIMENTOS COMPLETADOS:",
+        f"\n{len(SEMILLAS)} EXPERIMENTOS COMPLETADOS:",
         tarea.upper()
     )
 
 
 def main():
+    global AJUSTES, SEMILLAS, RESULTADOS, MODELOS, OPTIMIZACION
 
     parser = argparse.ArgumentParser(
         description=(
@@ -789,7 +794,29 @@ def main():
         default="ambas"
     )
 
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--salida", type=Path)
+    parser.add_argument("--usar-optimizacion-personalizada", action="store_true")
+    parser.add_argument("--ver-config", action="store_true")
     args = parser.parse_args()
+    AJUSTES = cargar_configuracion(args.config)["experimentos"]
+    SEMILLAS = validar_semillas(AJUSTES["semillas"])
+    if args.ver_config:
+        print(json.dumps(AJUSTES, indent=2))
+        return
+    if args.config and not args.salida:
+        parser.error("--config requiere --salida")
+    if args.salida:
+        raiz = args.salida.resolve()
+        if raiz == BASE or BASE / "resultados" in (raiz, *raiz.parents) or BASE / "modelos" in (raiz, *raiz.parents):
+            parser.error("Usa una carpeta independiente")
+        RESULTADOS = raiz / "resultados/finales"
+        MODELOS = raiz / "modelos"
+        RESULTADOS.mkdir(parents=True, exist_ok=True)
+        if args.usar_optimizacion_personalizada:
+            OPTIMIZACION = raiz / "resultados/optimizacion"
+    elif args.usar_optimizacion_personalizada:
+        parser.error("Se requiere --salida")
 
     tareas = (
         ["pd", "lgd"]

@@ -11,6 +11,7 @@ BASE = Path(__file__).resolve().parent
 
 
 COMANDOS = {
+    "configuracion": ["verificar_configuracion.py"],
     "datos": [
         "preparar_datos.py"
     ],

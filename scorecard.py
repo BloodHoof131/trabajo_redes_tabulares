@@ -2,12 +2,16 @@
 import numpy as np
 
 
-PUNTAJE_BASE = 600
-ODDS_REFERENCIA = 20
-PDO = 50
+from configuracion import cargar_configuracion
 
-PUNTAJE_MINIMO = 300
-PUNTAJE_MAXIMO = 850
+AJUSTES = cargar_configuracion()["scorecard"]
+PUNTAJE_BASE = AJUSTES["puntaje_base"]
+ODDS_REFERENCIA = AJUSTES["odds_referencia"]
+PDO = AJUSTES["pdo"]
+PUNTAJE_MINIMO = AJUSTES["minimo"]
+PUNTAJE_MAXIMO = AJUSTES["maximo"]
+if not all(np.isfinite(x) for x in AJUSTES.values()) or PDO <= 0 or ODDS_REFERENCIA <= 0 or PUNTAJE_MINIMO >= PUNTAJE_MAXIMO:
+    raise ValueError("Configuracion de scorecard invalida")
 
 EPSILON = 1e-7
 
@@ -182,22 +186,22 @@ def main():
     print("Factor:", FACTOR)
     print("Offset:", OFFSET)
 
-    pd_referencia = 1 / 21
+    pd_referencia = 1 / (1 + ODDS_REFERENCIA)
 
     assert np.isclose(
         pd_a_score(
             pd_referencia,
             limitar=False
         ),
-        600
+        PUNTAJE_BASE
     )
 
     assert np.isclose(
         pd_a_score(
-            1 / 41,
+            1 / (1 + 2 * ODDS_REFERENCIA),
             limitar=False
         ),
-        650
+        PUNTAJE_BASE + PDO
     )
 
     probabilidades = np.array([

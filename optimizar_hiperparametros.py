@@ -4,6 +4,7 @@ from time import perf_counter
 
 import argparse
 import json
+from configuracion import cargar_configuracion, validar_red
 
 import pandas as pd
 import matplotlib
@@ -36,56 +37,13 @@ MODELOS.mkdir(
     exist_ok=True
 )
 
-SEMILLA = 42
-
-
-CONFIGURACION_BASE = {
-    "capas": [64, 32],
-    "activacion": "relu",
-    "dropout": 0.1,
-    "optimizador": "adam",
-    "lr": 0.001,
-    "weight_decay": 0.0001,
-    "batch_size": 1024,
-}
+AJUSTES = cargar_configuracion()["optimizacion"]
+SEMILLA = AJUSTES["semilla"]
+CONFIGURACION_BASE = AJUSTES["base"]
 
 
 def generar_configuraciones():
-
-    modificaciones = [
-        {},
-        {"capas": [16]},
-        {"capas": [32]},
-        {"capas": [128, 64, 32]},
-        {"activacion": "tanh"},
-        {"activacion": "leaky_relu"},
-        {"dropout": 0.0},
-        {"dropout": 0.2},
-        {"lr": 0.0003},
-        {"lr": 0.003},
-        {
-            "optimizador": "sgd",
-            "lr": 0.01
-        },
-        {
-            "optimizador": "sgd",
-            "lr": 0.001
-        },
-        {"weight_decay": 0.0},
-        {"weight_decay": 0.001},
-        {
-            "capas": [32],
-            "activacion": "tanh",
-            "dropout": 0.0,
-            "lr": 0.003
-        },
-        {
-            "capas": [32, 16],
-            "activacion": "leaky_relu",
-            "dropout": 0.2,
-            "weight_decay": 0.001
-        }
-    ]
+    modificaciones = AJUSTES["modificaciones"]
 
     configuraciones = []
 
@@ -101,7 +59,7 @@ def generar_configuraciones():
 
         configuraciones.append({
             "id": f"C{numero:02d}",
-            "configuracion": configuracion
+            "configuracion": validar_red(configuracion)
         })
 
     return configuraciones
@@ -617,6 +575,7 @@ def optimizar(
 
 
 def main():
+    global AJUSTES, SEMILLA, CONFIGURACION_BASE, RESULTADOS, MODELOS
 
     parser = argparse.ArgumentParser(
         description=(
@@ -634,13 +593,13 @@ def main():
     parser.add_argument(
         "--epocas",
         type=int,
-        default=15
+        default=None
     )
 
     parser.add_argument(
         "--paciencia",
         type=int,
-        default=3
+        default=None
     )
 
     parser.add_argument(
@@ -648,7 +607,30 @@ def main():
         action="store_true"
     )
 
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--salida", type=Path)
+    parser.add_argument("--ver-config", action="store_true")
     args = parser.parse_args()
+    AJUSTES = cargar_configuracion(args.config)["optimizacion"]
+    SEMILLA = AJUSTES["semilla"]
+    CONFIGURACION_BASE = AJUSTES["base"]
+    args.epocas = AJUSTES["epocas"] if args.epocas is None else args.epocas
+    args.paciencia = AJUSTES["paciencia"] if args.paciencia is None else args.paciencia
+    if args.ver_config:
+        print(json.dumps({"semilla": SEMILLA, "epocas": args.epocas, "paciencia": args.paciencia, "configuraciones": generar_configuraciones()}, indent=2))
+        return
+    if args.config and not args.salida:
+        parser.error("--config requiere --salida para proteger resultados originales")
+    if args.salida:
+        raiz = args.salida.resolve()
+        if raiz == BASE or BASE / "resultados" in (raiz, *raiz.parents) or BASE / "modelos" in (raiz, *raiz.parents):
+            parser.error("Usa una carpeta independiente, por ejemplo ejecuciones/prueba")
+        RESULTADOS = raiz / "resultados/optimizacion"
+        MODELOS = raiz / "modelos"
+        RESULTADOS.mkdir(parents=True, exist_ok=True)
+        MODELOS.mkdir(parents=True, exist_ok=True)
+    if args.reiniciar and not args.salida:
+        parser.error("--reiniciar requiere --salida para proteger resultados originales")
 
     if args.epocas < 1 or args.paciencia < 1:
 
