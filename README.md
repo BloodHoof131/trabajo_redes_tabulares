@@ -125,11 +125,24 @@ Incluye:
 - Escenarios contrafactuales.
 
 Tiempo observado en el equipo de desarrollo:
-34,15 segundos (7 de diciembre de 2026, después de externalizar la configuración).
+31,08 segundos (7 de diciembre de 2026, después de limpiar el historial y registrar el informe).
 
 La duración puede variar según el equipo utilizado.
 
 ## 6. Aplicación web
+
+**[Abrir la aplicación pública](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)**
+
+La versión estática utiliza JavaScript en GitHub Pages y los pesos exportados de las redes entrenadas, junto con los parámetros de preprocesamiento y los puntajes de referencia. No requiere instalar Python para utilizarla. El estudiante confirmó la verificación local de los cuatro perfiles de referencia; el despliegue público debe comprobarse en el navegador.
+
+Para regenerar la exportación y probarla localmente:
+
+    py exportar_web.py
+    py -m http.server 8000
+
+Abrir http://localhost:8000/aplicacion_web/ y detener el servidor con Ctrl+C al terminar.
+
+### Versión local Streamlit
 
 Ejecutar:
 
@@ -350,6 +363,13 @@ mediante el monto solicitado.
     |-- aplicacion/
     |   |-- app.py
     |
+    |-- aplicacion_web/
+    |   |-- index.html
+    |   |-- motor.js
+    |   |-- modelos.json
+    |   |-- verificar.cjs
+    |-- exportar_web.py
+    |
     |-- datos/
     |   |-- originales/
     |   |-- procesados/
@@ -424,8 +444,9 @@ los entrenamientos. La clonación limpia en otra máquina permanece pendiente.
 
 ## 15. Recursos del proyecto
 
-- Informe técnico: pendiente de publicación.
-- Aplicación pública: pendiente de publicación.
+- [Blog del proyecto](https://bloodhoof131.github.io/trabajo_redes_tabulares/)
+- [Informe técnico](https://bloodhoof131.github.io/trabajo_redes_tabulares/informe/informe_tecnico.html)
+- [Aplicación pública](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)
 - Video promocional: pendiente de publicación.
 
 ## 16. Uso de inteligencia artificial
@@ -438,7 +459,7 @@ Las propuestas fueron sometidas a pruebas,
 verificaciones matemáticas y contrastación
 con los resultados experimentales.
 
-El informe técnico documentará el uso de IA
+El informe técnico documenta el uso de IA
 y la cacería de la alucinación.
 
 ## 17. Autor

@@ -468,10 +468,14 @@ with st.expander("Limitaciones"):
 
 st.subheader("Recursos del proyecto")
 
-st.write(
-    "Informe técnico y video promocional: "
-    "pendientes de publicación."
+st.markdown(
+    "[Blog del proyecto](https://bloodhoof131.github.io/trabajo_redes_tabulares/) | "
+    "[Informe técnico](https://bloodhoof131.github.io/trabajo_redes_tabulares/informe/informe_tecnico.html) | "
+    "[Aplicación pública](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/) | "
+    "[Repositorio](https://github.com/BloodHoof131/trabajo_redes_tabulares)"
 )
+
+st.caption("Video promocional: pendiente de publicación.")
 
 st.markdown(
     "[Dataset Lending Club](https://www.kaggle.com/datasets/ranadeep/credit-risk-dataset)"

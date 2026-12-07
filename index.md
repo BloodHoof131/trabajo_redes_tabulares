@@ -25,7 +25,7 @@ incumplimiento y la pérdida asociada a un crédito.
 | Configuraciones neuronales evaluadas | 32 |
 | Entrenamientos finales independientes | 60 |
 | Parámetros por red seleccionada | 4.993 |
-| Tiempo de demostración local | 32,48 segundos |
+| Tiempo de demostración local | 31,08 segundos |
 
 ## ¿Qué ofrece CreditRisk AI?
 
@@ -58,8 +58,9 @@ ROC de la regresión logística y la red neuronal.
 - [Consultar el repositorio GitHub](https://github.com/BloodHoof131/trabajo_redes_tabulares)
 - [Consultar la fuente de datos](https://www.kaggle.com/datasets/ranadeep/credit-risk-dataset)
 
-La aplicación pública y el video promocional
-se incorporarán después de su publicación.
+- [Abrir la aplicación web CreditRisk AI](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)
+
+Video promocional: pendiente de publicación.
 
 ## Información académica
 
