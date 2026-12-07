@@ -66,6 +66,8 @@ con el conjunto de entrenamiento.
 Consultar DATOS.md para conocer el origen,
 tratamiento y licencia reportada de los datos.
 
+La ficha de Kaggle declara GNU GPL v2 para el conjunto de datos, según la comprobación directa del estudiante el 7 de diciembre de 2026 (el enlace de licencia conduce al texto oficial de GNU). No se verificó independientemente la titularidad del distribuidor ni el alcance de la licencia sobre el diccionario original de Lending Club. La copia de la licencia se conserva en `datos/LICENSE-DATOS.txt`. Esta declaración no asigna automáticamente una licencia al código propio del proyecto.
+
 ## 3. Requisitos
 
 - Python 3.12.
@@ -123,7 +125,7 @@ Incluye:
 - Escenarios contrafactuales.
 
 Tiempo observado en el equipo de desarrollo:
-32,48 segundos.
+34,15 segundos (7 de diciembre de 2026, después de externalizar la configuración).
 
 La duración puede variar según el equipo utilizado.
 
@@ -172,6 +174,7 @@ Los comandos disponibles son:
 | `py main.py comparar` | Gráficas comparativas |
 | `py main.py pruebas` | Pruebas funcionales |
 | `py main.py app` | Aplicación web |
+| `py main.py configuracion` | Validación de configuración sin entrenamiento |
 | `py main.py --help` | Ayuda |
 
 Para consultar los argumentos específicos:
@@ -182,6 +185,23 @@ Para consultar los argumentos específicos:
 La reproducción completa de los experimentos
 requiere considerablemente más tiempo que
 la demostración rápida.
+
+### Configuración externa
+
+`configuracion.json` contiene la arquitectura base, activación, optimizador, tasa de aprendizaje, dropout, weight decay, batch size, variantes de búsqueda, semillas, épocas, paciencia y parámetros del scorecard. Los valores originales se mantienen como predeterminados. En experimentos finales, `null` en épocas y paciencia y los objetos vacíos `pd` y `lgd` permiten heredar los ajustes seleccionados en la búsqueda.
+
+Consultar sin entrenar:
+
+    py main.py configuracion
+    py main.py optimizar --ver-config
+    py main.py experimentos --ver-config
+
+Para ensayos personalizados, copiar `configuracion.json` a `configuracion_prueba.json`, editar la copia y usar una carpeta independiente:
+
+    py main.py optimizar --tarea pd --config configuracion_prueba.json --salida ejecuciones/prueba
+    py main.py experimentos --tarea pd --config configuracion_prueba.json --salida ejecuciones/prueba --usar-optimizacion-personalizada
+
+Estos dos últimos comandos sí entrenan. Usar una carpeta nueva para cada configuración. No modificar los resultados originales. Si se cambia la escala del scorecard, regenerar los puntajes de referencia antes de usar los percentiles. Se verificaron la lectura de configuración, los valores predeterminados y la demostración; todavía no se comprobó un entrenamiento personalizado completo.
 
 ### Datos originales
 
@@ -333,6 +353,7 @@ mediante el monto solicitado.
     |-- datos/
     |   |-- originales/
     |   |-- procesados/
+    |   |-- LICENSE-DATOS.txt
     |
     |-- modelos/
     |-- resultados/
@@ -359,6 +380,9 @@ mediante el monto solicitado.
     |-- comparacion_final.py
     |-- scorecard.py
     |-- motor_crediticio.py
+    |-- configuracion.json
+    |-- configuracion.py
+    |-- verificar_configuracion.py
     |-- main.py
     |-- requirements.txt
     |-- DATOS.md
@@ -376,12 +400,12 @@ El proyecto incluye:
 - Resultados experimentales.
 - Historiales de entrenamiento.
 - Gráficas generadas mediante código.
-- Configuraciones de hiperparámetros.
+- Configuraciones externas de hiperparámetros y scorecard.
 - Comandos de reproducción.
 - Pruebas funcionales.
 
 Los modelos pueden utilizarse sin repetir
-los entrenamientos.
+los entrenamientos. La clonación limpia en otra máquina permanece pendiente.
 
 ## 14. Limitaciones
 

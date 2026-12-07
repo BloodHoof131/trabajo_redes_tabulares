@@ -20,4 +20,4 @@ Thumbs.db
 
 # Credenciales
 .env
-.streamlit/secrets.toml
+.streamlit/secrets.tomldatos/originales/LCDataDictionary.xlsx
