@@ -1,0 +1,24 @@
+{
+    "tarea": "lgd",
+    "id": "C08",
+    "metrica_seleccion": "RMSE",
+    "valor_validacion": 0.08339048112081242,
+    "parametros": 4993,
+    "configuracion": {
+        "capas": [
+            64,
+            32
+        ],
+        "activacion": "relu",
+        "dropout": 0.2,
+        "optimizador": "adam",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 1024
+    },
+    "semilla_busqueda": 42,
+    "max_epocas": 15,
+    "paciencia": 3,
+    "configuraciones_evaluadas": 16,
+    "tiempo_total_entrenamiento": 245.58124060001865
+}

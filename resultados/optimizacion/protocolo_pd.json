@@ -1,0 +1,246 @@
+{
+    "tarea": "pd",
+    "semilla": 42,
+    "max_epocas": 15,
+    "paciencia": 3,
+    "configuraciones": [
+        {
+            "id": "C01",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C02",
+            "configuracion": {
+                "capas": [
+                    16
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C03",
+            "configuracion": {
+                "capas": [
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C04",
+            "configuracion": {
+                "capas": [
+                    128,
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C05",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "tanh",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C06",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "leaky_relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C07",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.0,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C08",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.2,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C09",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.0003,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C10",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.003,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C11",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "sgd",
+                "lr": 0.01,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C12",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "sgd",
+                "lr": 0.001,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C13",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.0,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C14",
+            "configuracion": {
+                "capas": [
+                    64,
+                    32
+                ],
+                "activacion": "relu",
+                "dropout": 0.1,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C15",
+            "configuracion": {
+                "capas": [
+                    32
+                ],
+                "activacion": "tanh",
+                "dropout": 0.0,
+                "optimizador": "adam",
+                "lr": 0.003,
+                "weight_decay": 0.0001,
+                "batch_size": 1024
+            }
+        },
+        {
+            "id": "C16",
+            "configuracion": {
+                "capas": [
+                    32,
+                    16
+                ],
+                "activacion": "leaky_relu",
+                "dropout": 0.2,
+                "optimizador": "adam",
+                "lr": 0.001,
+                "weight_decay": 0.001,
+                "batch_size": 1024
+            }
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "tarea": "pd",
+    "entrenamientos": 30,
+    "tiempo_total_segundos": 1689.7699649000278,
+    "tiempo_medio_segundos": 56.3256654966676,
+    "desviacion_segundos": 19.97701860926914,
+    "tiempo_minimo_segundos": 27.01912030000676,
+    "tiempo_maximo_segundos": 117.49283370000194
+}

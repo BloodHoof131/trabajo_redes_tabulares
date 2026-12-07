@@ -1,0 +1,22 @@
+{
+    "tarea": "pd",
+    "configuracion_id": "C10",
+    "semilla_seleccionada": 24,
+    "metrica_seleccion": "LogLoss",
+    "valor_validacion": 0.5340582627046586,
+    "parametros": 4993,
+    "mejor_epoca": 7,
+    "configuracion": {
+        "capas": [
+            64,
+            32
+        ],
+        "activacion": "relu",
+        "dropout": 0.1,
+        "optimizador": "adam",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "batch_size": 1024
+    },
+    "modelo": "modelos\\mlp_final_pd.pt"
+}
