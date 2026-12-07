@@ -1,0 +1,45 @@
+variable,coeficiente,magnitud
+categoricas__term_36 months,-0.74275696,0.74275696
+categoricas__purpose_small_business,0.6525892,0.6525892
+categoricas__emp_length_Desconocido,0.399927,0.399927
+numericas__annual_inc,-0.3836694,0.3836694
+categoricas__purpose_car,-0.37851226,0.37851226
+categoricas__purpose_credit_card,-0.35141104,0.35141104
+categoricas__home_ownership_MORTGAGE,-0.3132995,0.3132995
+categoricas__purpose_major_purchase,-0.2944706,0.2944706
+categoricas__purpose_wedding,-0.2874275,0.2874275
+numericas__revol_util,0.26282758,0.26282758
+numericas__inq_last_6mths,0.18715735,0.18715735
+numericas__total_acc,-0.18426542,0.18426542
+categoricas__purpose_debt_consolidation,-0.17549321,0.17549321
+categoricas__term_60 months,0.17163166,0.17163166
+numericas__open_acc,0.1706469,0.1706469
+categoricas__home_ownership_OWN,-0.16948634,0.16948634
+numericas__loan_amnt,0.16443904,0.16443904
+numericas__dti,0.15152898,0.15152898
+categoricas__purpose_other,0.15055822,0.15055822
+categoricas__emp_length_4 years,-0.14720944,0.14720944
+categoricas__emp_length_2 years,-0.13637044,0.13637044
+categoricas__emp_length_5 years,-0.13475017,0.13475017
+categoricas__emp_length_1 year,-0.13238475,0.13238475
+categoricas__emp_length_< 1 year,-0.1218879,0.1218879
+categoricas__emp_length_3 years,-0.11108973,0.11108973
+categoricas__purpose_medical,0.102091916,0.102091916
+categoricas__home_ownership_RENT,-0.08435397,0.08435397
+categoricas__purpose_house,-0.08171976,0.08171976
+numericas__delinq_2yrs,0.0724802,0.0724802
+categoricas__emp_length_6 years,-0.062431987,0.062431987
+numericas__pub_rec,0.051214833,0.051214833
+categoricas__purpose_home_improvement,-0.043669846,0.043669846
+categoricas__emp_length_7 years,-0.04033679,0.04033679
+numericas__revol_bal,-0.04028413,0.04028413
+categoricas__purpose_educational,0.040149454,0.040149454
+categoricas__purpose_vacation,0.03969675,0.03969675
+categoricas__emp_length_9 years,-0.03437056,0.03437056
+categoricas__purpose_moving,0.03334374,0.03334374
+categoricas__emp_length_10+ years,-0.028917218,0.028917218
+categoricas__purpose_renewable_energy,0.023271179,0.023271179
+categoricas__emp_length_8 years,-0.021288373,0.021288373
+numericas__antiguedad_crediticia,-0.015663149,0.015663149
+categoricas__home_ownership_NONE,-0.0104696015,0.0104696015
+categoricas__home_ownership_OTHER,0.0065021,0.0065021
