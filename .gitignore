@@ -1,3 +1,4 @@
+
 # Entornos virtuales
 .venv/
 venv/
@@ -9,7 +10,7 @@ __pycache__/
 *.pyd
 
 # Datos originales
-datos/originales/loan/
+datos/originales/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -20,4 +21,7 @@ Thumbs.db
 
 # Credenciales
 .env
-.streamlit/secrets.tomldatos/originales/LCDataDictionary.xlsx
+.streamlit/secrets.toml
+
+# Ejecuciones personalizadas
+ejecuciones/
