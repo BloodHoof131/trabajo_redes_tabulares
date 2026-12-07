@@ -1,0 +1,19 @@
+
+title: CreditRisk AI
+description: Redes neuronales para datos tabulares
+lang: es
+markdown: kramdown
+
+url: "https://bloodhoof131.github.io"
+baseurl: "/trabajo_redes_tabulares"
+
+kramdown:
+  math_engine: mathjax
+  input: GFM
+
+exclude:
+  - .venv
+  - datos
+  - modelos
+  - pruebas
+  - requirements.txt

@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page.title }} | CreditRisk AI</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js">
+    </script>
+
+    <style>
+        :root {
+            --primary: #123b5d;
+            --accent: #087f8c;
+            --background: #f1f5f9;
+            --text: #263445;
+            --border: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        header {
+            background: #102b43;
+            color: white;
+            padding: 35px 20px;
+        }
+
+        header .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header h1 {
+            margin: 0;
+            color: white;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 5px 0 20px;
+            color: #cbd5e1;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #5eead4;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 45px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            line-height: 1.35;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        h2 {
+            margin-top: 45px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        a {
+            color: var(--accent);
+            overflow-wrap: anywhere;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 5px;
+        }
+
+        figure {
+            margin: 35px 0;
+        }
+
+        figcaption {
+            font-size: 14px;
+            text-align: center;
+            color: #475569;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 25px 0;
+            font-size: 14px;
+            display: block;
+            overflow-x: auto;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        blockquote {
+            margin: 25px 0;
+            padding: 15px 20px;
+            background: #f1f5f9;
+            border-left: 4px solid var(--accent);
+        }
+
+        pre {
+            background: #172b3e;
+            color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        mjx-container[display="true"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 12px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #102b43;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                margin: 12px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <h1>CreditRisk AI</h1>
+        <p>Inteligencia artificial aplicada al riesgo crediticio</p>
+
+        <nav>
+            <a href="{{ site.baseurl }}/">Inicio</a>
+
+            <a href="{{ site.baseurl }}/informe/informe_tecnico.html">
+                Informe técnico
+            </a>
+
+            <a href="https://github.com/BloodHoof131/trabajo_redes_tabulares">
+                Repositorio
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {{ content }}
+</main>
+
+<footer>
+    Brayan Laverde Florez · Universidad Nacional de Colombia<br>
+    Facultad de Minas · Medellín · 2026
+</footer>
+
+</body>
+</html>
