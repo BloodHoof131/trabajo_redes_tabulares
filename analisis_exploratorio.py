@@ -140,7 +140,24 @@ def analizar_pd(datos):
             [variable, "pd_objetivo"]
         ].copy()
 
-        if variable in VARIABLES_CATEGORICAS:
+        # Correccion H4:
+        # Los cuantiles generaban un unico intervalo
+        # debido a la concentracion de valores repetidos.
+        # Se utilizan categorias explicitas.
+
+        if variable == "delinq_2yrs":
+
+            auxiliar = auxiliar.dropna(
+                subset=[variable]
+            )
+
+            auxiliar["grupo"] = pd.cut(
+                auxiliar[variable],
+                bins=[-np.inf, 0, 1, 2, np.inf],
+                labels=["0", "1", "2", "3 o mas"]
+            )
+
+        elif variable in VARIABLES_CATEGORICAS:
 
             auxiliar["grupo"] = (
                 auxiliar[variable]
