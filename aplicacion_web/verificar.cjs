@@ -1,0 +1,1 @@
+const fs=require('fs');const path=require('path');const {verificar,evaluar}=require('./motor.js');const d=JSON.parse(fs.readFileSync(path.join(__dirname,'modelos.json'),'utf8'));console.log('Comparaciones correctas:',verificar(d));console.log(evaluar(d,d.ejemplo));
