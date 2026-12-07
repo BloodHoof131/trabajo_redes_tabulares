@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 
-RUTA_BASE = Path(__file__).resolve().parent
+RUTA_BASE = Path(__file__).resolve().parents[1]
 
 RUTA_DATOS = (
     RUTA_BASE / "datos" / "originales" / "loan" / "loan.csv"

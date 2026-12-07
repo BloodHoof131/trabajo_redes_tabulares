@@ -6,7 +6,7 @@ from motor_crediticio import cargar_recursos, evaluar_solicitud, generar_contraf
 from scorecard import FACTOR, OFFSET, EPSILON, PUNTAJE_MINIMO, PUNTAJE_MAXIMO
 from preprocesamiento import VARIABLES_NUMERICAS, VARIABLES_CATEGORICAS
 
-base=Path(__file__).resolve().parent
+base=Path(__file__).resolve().parents[1]
 r=cargar_recursos()
 d={'numericas':VARIABLES_NUMERICAS,'categoricas':VARIABLES_CATEGORICAS,'factor':float(FACTOR),'offset':float(OFFSET),'epsilon':EPSILON,'min':PUNTAJE_MINIMO,'max':PUNTAJE_MAXIMO,'referencia':np.sort(r['referencia'].reshape(-1)).tolist(),'ejemplo':PERFIL_EJEMPLO}
 for t in ('pd','lgd'):

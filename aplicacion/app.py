@@ -9,7 +9,7 @@ BASE = Path(__file__).resolve().parents[1]
 
 sys.path.insert(
     0,
-    str(BASE)
+    str(BASE / "src")
 )
 
 from motor_crediticio import (

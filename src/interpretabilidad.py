@@ -27,7 +27,7 @@ from metricas import (
 )
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 MODELOS = BASE / "modelos"
 RESULTADOS = BASE / "resultados/interpretabilidad"

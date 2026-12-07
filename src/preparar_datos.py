@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 ORIGEN = BASE / "datos/originales/loan/loan.csv"
 DESTINO = BASE / "datos/procesados"

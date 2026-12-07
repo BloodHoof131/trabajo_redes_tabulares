@@ -68,8 +68,8 @@ datos/originales/LCDataDictionary.xlsx
 
 Ejecutar:
 
-    py inspeccionar_datos.py
-    py preparar_datos.py
+    py src/inspeccionar_datos.py
+    py src/preparar_datos.py
 
 ## Uso académico
 

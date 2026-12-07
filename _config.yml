@@ -17,3 +17,6 @@ exclude:
   - modelos
   - pruebas
   - requirements.txt
+  - src
+  - codigo_reorganizar.zip
+  - creditrisk_reorganizado.zip

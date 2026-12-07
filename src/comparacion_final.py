@@ -15,7 +15,7 @@ from sklearn.calibration import calibration_curve
 from scorecard import pd_a_score
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 TRADICIONALES = BASE / "resultados/tradicionales"
 FINALES = BASE / "resultados/finales"

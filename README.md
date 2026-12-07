@@ -137,7 +137,7 @@ La versión estática utiliza JavaScript en GitHub Pages y los pesos exportados 
 
 Para regenerar la exportación y probarla localmente:
 
-    py exportar_web.py
+    py src/exportar_web.py
     py -m http.server 8000
 
 Abrir http://localhost:8000/aplicacion_web/ y detener el servidor con Ctrl+C al terminar.
@@ -192,8 +192,8 @@ Los comandos disponibles son:
 
 Para consultar los argumentos específicos:
 
-    py optimizar_hiperparametros.py --help
-    py experimentos_finales.py --help
+    py src/optimizar_hiperparametros.py --help
+    py src/experimentos_finales.py --help
 
 La reproducción completa de los experimentos
 requiere considerablemente más tiempo que
@@ -227,7 +227,7 @@ de Kaggle y ubicar los archivos en:
 
 Posteriormente ejecutar:
 
-    py inspeccionar_datos.py
+    py src/inspeccionar_datos.py
     py main.py datos
 
 ## 8. Arquitecturas seleccionadas
@@ -368,7 +368,6 @@ mediante el monto solicitado.
     |   |-- motor.js
     |   |-- modelos.json
     |   |-- verificar.cjs
-    |-- exportar_web.py
     |
     |-- datos/
     |   |-- originales/
@@ -386,23 +385,26 @@ mediante el monto solicitado.
     |   |-- comparacion/
     |
     |-- informe/
-    |-- inspeccionar_datos.py
-    |-- preparar_datos.py
-    |-- analisis_exploratorio.py
-    |-- preprocesamiento.py
-    |-- metricas.py
-    |-- modelos_tradicionales.py
-    |-- redes_neuronales.py
-    |-- prueba_redes.py
-    |-- optimizar_hiperparametros.py
-    |-- experimentos_finales.py
-    |-- interpretabilidad.py
-    |-- comparacion_final.py
-    |-- scorecard.py
-    |-- motor_crediticio.py
+    |-- src/
+    |   |-- analisis_exploratorio.py
+    |   |-- comparacion_final.py
+    |   |-- configuracion.py
+    |   |-- experimentos_finales.py
+    |   |-- exportar_web.py
+    |   |-- inspeccionar_datos.py
+    |   |-- interpretabilidad.py
+    |   |-- metricas.py
+    |   |-- modelos_tradicionales.py
+    |   |-- motor_crediticio.py
+    |   |-- optimizar_hiperparametros.py
+    |   |-- preparar_datos.py
+    |   |-- preprocesamiento.py
+    |   |-- redes_neuronales.py
+    |   |-- scorecard.py
+    |-- pruebas/
+    |   |-- prueba_redes.py
+    |   |-- verificar_configuracion.py
     |-- configuracion.json
-    |-- configuracion.py
-    |-- verificar_configuracion.py
     |-- main.py
     |-- requirements.txt
     |-- DATOS.md
@@ -425,7 +427,7 @@ El proyecto incluye:
 - Pruebas funcionales.
 
 Los modelos pueden utilizarse sin repetir
-los entrenamientos. La clonación limpia en otra máquina permanece pendiente.
+los entrenamientos. El 7 de diciembre de 2026 se verificó una clonación limpia en el mismo computador, antes de reorganizar el código: demo de 29,90 s, dependencias sin conflictos, 32 configuraciones y 60 experimentos recuperados. La verificación posterior a la reorganización y en otra máquina permanece pendiente.
 
 ## 14. Limitaciones
 

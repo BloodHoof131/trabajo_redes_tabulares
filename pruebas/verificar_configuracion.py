@@ -1,3 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 from configuracion import cargar_configuracion, validar_red, validar_semillas
 import json
 c = cargar_configuracion()

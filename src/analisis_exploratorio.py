@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 DATOS = BASE / "datos/procesados"
 RESULTADOS = BASE / "resultados/exploratorio"

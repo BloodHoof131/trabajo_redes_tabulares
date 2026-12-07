@@ -22,7 +22,7 @@ from redes_neuronales import (
 )
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 RESULTADOS = BASE / "resultados/optimizacion"
 MODELOS = BASE / "modelos"

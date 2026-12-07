@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 import math
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 def cargar_configuracion(ruta=None):
     with open(ruta or BASE / "configuracion.json", encoding="utf-8") as f:

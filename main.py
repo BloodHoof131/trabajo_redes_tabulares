@@ -11,33 +11,33 @@ BASE = Path(__file__).resolve().parent
 
 
 COMANDOS = {
-    "configuracion": ["verificar_configuracion.py"],
+    "configuracion": ["pruebas/verificar_configuracion.py"],
     "datos": [
-        "preparar_datos.py"
+        "src/preparar_datos.py"
     ],
     "exploratorio": [
-        "analisis_exploratorio.py"
+        "src/analisis_exploratorio.py"
     ],
     "preprocesar": [
-        "preprocesamiento.py"
+        "src/preprocesamiento.py"
     ],
     "tradicionales": [
-        "modelos_tradicionales.py"
+        "src/modelos_tradicionales.py"
     ],
     "piloto": [
-        "prueba_redes.py"
+        "pruebas/prueba_redes.py"
     ],
     "optimizar": [
-        "optimizar_hiperparametros.py"
+        "src/optimizar_hiperparametros.py"
     ],
     "experimentos": [
-        "experimentos_finales.py"
+        "src/experimentos_finales.py"
     ],
     "interpretar": [
-        "interpretabilidad.py"
+        "src/interpretabilidad.py"
     ],
     "comparar": [
-        "comparacion_final.py"
+        "src/comparacion_final.py"
     ]
 }
 
@@ -164,15 +164,15 @@ def pruebas():
 
     print("\nPRUEBAS DE METRICAS", flush=True)
 
-    ejecutar(["metricas.py"])
+    ejecutar(["src/metricas.py"])
 
     print("\nPRUEBAS DEL SCORECARD", flush=True)
 
-    ejecutar(["scorecard.py"])
+    ejecutar(["src/scorecard.py"])
 
     print("\nPRUEBAS DEL MOTOR CREDITICIO", flush=True)
 
-    ejecutar(["motor_crediticio.py"])
+    ejecutar(["src/motor_crediticio.py"])
 
 
 def demo():
@@ -275,4 +275,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nEjecucion interrumpida por el usuario.")
+        sys.exit(130)

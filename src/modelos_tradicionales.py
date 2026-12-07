@@ -23,7 +23,7 @@ from preprocesamiento import preparar_tarea
 from metricas import evaluar_pd, evaluar_lgd
 
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 
 MODELOS = BASE / "modelos"
 RESULTADOS = BASE / "resultados/tradicionales"
