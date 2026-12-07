@@ -1,0 +1,23 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datos originales
+datos/originales/loan/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Credenciales
+.env
+.streamlit/secrets.toml

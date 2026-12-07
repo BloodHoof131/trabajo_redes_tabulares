@@ -1,0 +1,30 @@
+{
+    "registros_originales": 887379,
+    "registros_pd": 268530,
+    "registros_lgd_iniciales": 46009,
+    "registros_lgd_validos": 46009,
+    "lgd_fuera_rango": 38,
+    "predictores": [
+        "loan_amnt",
+        "annual_inc",
+        "dti",
+        "delinq_2yrs",
+        "inq_last_6mths",
+        "open_acc",
+        "pub_rec",
+        "revol_bal",
+        "revol_util",
+        "total_acc",
+        "term",
+        "emp_length",
+        "home_ownership",
+        "purpose",
+        "antiguedad_crediticia"
+    ],
+    "fecha_descarga": "2026-12-06",
+    "particiones": {
+        "entrenamiento": "2007-2013",
+        "validacion": "2014",
+        "prueba": "2015"
+    }
+}

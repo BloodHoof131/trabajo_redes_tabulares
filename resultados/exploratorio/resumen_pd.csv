@@ -1,0 +1,4 @@
+particion,registros,incumplimientos,tasa_incumplimiento
+entrenamiento,163541,31527,0.1927773463535138
+prueba,30835,7851,0.2546132641478839
+validacion,74154,19441,0.26217061790328233
