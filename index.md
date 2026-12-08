@@ -57,7 +57,9 @@ ROC de la regresión logística y la red neuronal.
 - [Consultar el repositorio GitHub](https://github.com/BloodHoof131/trabajo_redes_tabulares)
 - [Consultar la fuente de datos](https://www.kaggle.com/datasets/ranadeep/credit-risk-dataset)
 
-- [Abrir la aplicación web CreditRisk AI](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)
+**[Abrir la aplicación interactiva CreditRisk AI](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/index.html)**
+
+[Acceso directo alternativo a la aplicación](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)
 
 ## Videos del proyecto
 
