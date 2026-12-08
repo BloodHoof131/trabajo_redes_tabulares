@@ -59,7 +59,11 @@ ROC de la regresión logística y la red neuronal.
 
 - [Abrir la aplicación web CreditRisk AI](https://bloodhoof131.github.io/trabajo_redes_tabulares/aplicacion_web/)
 
-Video promocional: pendiente de publicación.
+## Video de presentación
+
+[Ver video narrado del Trabajo 2 en Google Drive](https://drive.google.com/file/d/1InZMykLCqCfIyoq52vgyRBo3-qZrU22c/view?usp=drive_link)
+
+Este video presenta el proyecto; pendiente de verificar si cubre todos los requisitos de los videos promocional e individual solicitados.
 
 ## Información académica
 
